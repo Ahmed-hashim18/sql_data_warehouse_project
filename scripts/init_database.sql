@@ -3,6 +3,8 @@
 Script Name:    init_database.sql
 Project:        SQL Data Warehouse Project (Medallion Architecture)
 Author:         Ahmed Hashim
+
+
 Purpose:        Creates the 'DataWarehouse' database and initializes the three
                 Medallion Architecture schemas ('bronze', 'silver', 'gold'),
                 then verifies the active database and created schemas.
@@ -20,8 +22,9 @@ CREATE SCHEMA bronze;
 CREATE SCHEMA silver;
 CREATE SCHEMA gold;
 
-USE DataWarehouse;
 
+
+-- Check our Database and our created schemasa
 SELECT DB_NAME() AS current_database;
 
 SELECT name
