@@ -44,3 +44,10 @@ These deliverables are designed to equip stakeholders with consistent KPIs suppo
 - `docs/` — Requirements, naming conventions, architecture diagrams (`draw.io`), and data catalog notes.
 - `scripts/` — Database initialization, DDL definitions, and ETL/load procedures across `bronze`, `silver`, and `gold`.
 - `tests/` — Data quality assertions and reconciliation checks.
+
+
+## Data Architecture
+![Data Warehouse Architecture](docs/data_architecture.webp)
+
+## Bronze Layer Data Flow
+![Bronze Layer Data Flow](docs/bronze_dataflow.webp)
