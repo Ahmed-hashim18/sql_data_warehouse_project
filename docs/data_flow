@@ -1,0 +1,50 @@
+```mermaid
+flowchart LR
+  subgraph SRC["Source Systems (Docker Mount: /var/opt/mssql/datasets/)"]
+    direction TB
+    subgraph CRM_SRC["CRM CSVs"]
+      C1["cust_info.csv"]
+      C2["prd_info.csv"]
+      C3["sales_details.csv"]
+    end
+    subgraph ERP_SRC["ERP CSVs (Case-Sensitive)"]
+      E1["CUST_AZ12.csv"]
+      E2["LOC_A101.csv"]
+      E3["PX_CAT_G1V2.csv"]
+    end
+  end
+
+  subgraph ING["Ingestion Engine (SQL Server)"]
+    SP["bronze.load_bronze\n• TRY / CATCH + Timing\n• Full Load: TRUNCATE + BULK INSERT\n• ROWTERMINATOR = 0x0a (macOS/Linux)"]
+  end
+
+  subgraph BRZ["Bronze Layer (Raw / As-Is)"]
+    direction TB
+    BT1["bronze.crm_cust_info (18,493)"]
+    BT2["bronze.crm_prd_info (397)"]
+    BT3["bronze.crm_sales_details (60,398)"]
+    BT4["bronze.erp_cust_az12 (18,483)"]
+    BT5["bronze.erp_loc_a101 (18,484)"]
+    BT6["bronze.erp_px_cat_g1v2 (37)"]
+  end
+
+  QA["Read-Only Checks\ntests/quality_checks_bronze.sql\n(Counts, Schema, PK Sanity)"]
+
+  subgraph NEXT["Downstream Layers"]
+    SLV["Silver Layer\nCleanse & Standardize"]
+    GLD["Gold Layer\nStar Schema / Views"]
+  end
+
+  CRM_SRC --> SP
+  ERP_SRC --> SP
+
+  SP --> BT1
+  SP --> BT2
+  SP --> BT3
+  SP --> BT4
+  SP --> BT5
+  SP --> BT6
+
+  BRZ -.-> QA
+  BRZ --> SLV --> GLD
+```
